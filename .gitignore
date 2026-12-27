@@ -1,0 +1,10 @@
+.work/
+docs/photos/
+*.pt
+train/out*/train.log
+train/out*/vocab_text.txt
+*.exe
+frames.bin
+__pycache__/
+*.csv
+jokes.txt
