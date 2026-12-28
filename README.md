@@ -1,8 +1,19 @@
 # Pocket LLM
 
-A joke-telling language model with about one million parameters (1,009,024 exactly) that runs on its own on an ESP32 DevKit V1. It needs no Wi-Fi, no phone and no cloud, and no PSRAM. Press the BOOT button and it writes a short joke, word by word: the setup, a pause, then the punchline.
+A language model with 1,009,024 parameters that tells jokes on a plain ESP32 DevKit V1. No Wi-Fi, no cloud, no PSRAM.
 
-It is a joke teller, not a chatbot. It was trained only on about 37,000 short, clean jokes, so it knows puns and "Why did the..." questions and nothing else. Many of its jokes will not make sense, and some will be jokes it has seen before, nearly word for word. That is what one million parameters buys you, and it is the point: you can see a real language model working on a small, cheap board.
+![Pocket LLM running on an ESP32 DevKit V1 with a small OLED screen](docs/photos/09-running-setup-wide.jpg)
+
+Press the BOOT button and it writes a short joke word by word: the setup, a pause, then the punchline.
+
+| | |
+| --- | --- |
+| Model | 5-layer Llama-style transformer, 8-bit weights |
+| Weights | 1,051 KB, read straight from flash |
+| Working memory | 160 KB of normal RAM for 128 tokens |
+| Training | 35 minutes on a laptop CPU, no GPU |
+
+It is a joke teller, not a chatbot. It was trained on about 37,000 short jokes and knows nothing else. Many of its jokes will not make sense, and some repeat a training joke nearly word for word. The point is to see a real language model working on a small, cheap board.
 
 ## What you need
 
@@ -32,6 +43,8 @@ The model writes each new word while looking back at the joke so far. The longes
 | GND | GND | GND |
 | SDA | D21 (GPIO 21) | GPIO 8 |
 | SCL | D22 (GPIO 22) | GPIO 9 |
+
+Pin order differs between modules, so follow the labels printed on yours. VCC may be marked VDD, and SCL may be marked SCK. Swapping power and ground can damage the screen.
 
 These are the boards' default I2C pins. The sketch prints the pins it uses when it starts.
 
@@ -85,12 +98,10 @@ The script drops any joke that mentions adult themes, swearing, drink or drugs, 
 
 ## Checked so far
 
-- On a PC, `llm.h` runs the joke model and stops by itself after the punchline. At temperature 0.6, for example, it wrote "What do you call a communist covered in the world? A universe" and "Where do you see an airplane? Shellfish". Expect many like that: the shape of a joke, rarely the sense of one.
-- A run with a shorter joke memory gives exactly the start of the full run.
-- The screen animations were rendered on a PC from the same `ui.h` (the GIF above) and checked frame by frame for text that runs off the screen.
-- Earlier, with the storyteller model, `llm.h` gave exactly the same output as llama2.c's own `runq.c`.
-- The sketch compiles without errors or warnings for the ESP32 (DevKit V1 settings) against the Arduino esp32 core 3.3.11 and U8g2, with the animations, and takes about 1.1 MB of the 3 MB app space. It has not yet been linked and flashed by the Arduino IDE.
-- Not yet run on a real board. Speed still has to be measured.
+- Runs on a real ESP32 DevKit V1 with a 0.96 inch OLED, flashed from the Arduino IDE (photo above).
+- On a PC, a run with a shorter joke memory gives exactly the start of the full run.
+- With the earlier storyteller model, `llm.h` gave exactly the same output as llama2.c's own `runq.c`.
+- Speed on the board has not been published yet. The sketch prints tokens per second after each joke.
 
 ## Train your own model
 
@@ -149,3 +160,7 @@ The last number is the time per token in milliseconds. The real speed on the boa
 - Jokes: [shuttie/dadjokes](https://huggingface.co/datasets/shuttie/dadjokes) (Apache-2.0, from Oktay Ozturk's CC0 [Reddit Dad Jokes](https://www.kaggle.com/datasets/oktayozturk010/reddit-dad-jokes)) and Abhinav Moudgil's [Short Jokes](https://www.kaggle.com/datasets/abhinavmoudgil95/short-jokes) (ODbL).
 - The storyteller model in `train/out` was trained on [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) by Ronen Eldan and Yuanzhi Li ([paper](https://arxiv.org/abs/2305.07759)), CDLA-Sharing-1.0.
 - Earlier ESP32 ports that showed this is possible: [DaveBben/esp32-llm](https://github.com/DaveBben/esp32-llm) and [doryiii/esp32-llm](https://github.com/doryiii/esp32-llm).
+
+## Who made this
+
+[ChetnaVerse](https://www.chetnaverse.com) is a product development company in Delhi that takes hardware, software and eCommerce products from idea to market, and sets up STEM labs for schools. Have a product in mind? Write to labs@chetnaverse.com.

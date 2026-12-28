@@ -1,5 +1,6 @@
 .work/
-docs/photos/
+docs/photos/*
+!docs/photos/09-running-setup-wide.jpg
 *.pt
 train/out*/train.log
 train/out*/vocab_text.txt
